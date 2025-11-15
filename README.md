@@ -1,356 +1,232 @@
-# AI Presentation Generator
+# Dark Neon AI SaaS Platform
 
-A full-stack SaaS application that generates stunning card-based presentations using AI (Claude/GPT-4). Users describe a topic, and AI creates professional slides instantly.
+A cutting-edge AI SaaS platform featuring a stunning "Dark Neon" design system with glassmorphism, neon accents, and advanced animations.
 
-## Features
+## 🎨 Design System
 
-### 13 Card Types
-1. **Hero** - Animated opening slide
-2. **Title** - Simple title slides
-3. **Content** - Bullet point slides
-4. **Split** - Two-column layout
-5. **Quote** - Testimonials and quotes
-6. **Stats** - Four key metrics display
-7. **Big Number** - Single large metric
-8. **Grid** - 2x2 features grid
-9. **Timeline** - Event timeline
-10. **Comparison** - Before/After comparison
-11. **Process** - Step-by-step process with arrows
-12. **Image** - Visual placeholder slides
-13. **Closing** - Call to action slide
+This project implements a complete design blueprint inspired by modern AI interfaces with:
 
-### 6 Professional Templates
-- **Business Pitch** - For business proposals and investor decks
-- **Startup Pitch** - Perfect for startup pitches and demos
-- **Product Launch** - Showcase new products and features
-- **Educational** - Teaching and training presentations
-- **Sales Deck** - Win clients with compelling sales decks
-- **Report** - Data-driven reports and analytics
+- **Dark Neon Theme**: Deep blacks with vibrant neon accents (azure, purple, pink, gold, cyan)
+- **Glassmorphism**: Frosted glass cards with backdrop blur effects
+- **Neon Glows**: Dynamic shadow and glow effects for interactive elements
+- **Advanced Animations**: Particles, holographic meshes, AI orbs, and magnetic snaps
+- **Typography**: Manrope font family for a clean, geometric aesthetic
 
-### User Features
-- AI generation in ~30 seconds
-- 3 free presentations per user
-- Credit system tracking
-- Public sharing with unique links
-- Fullscreen presentation mode
-- PDF export functionality
-- Dashboard for presentation management
-- Secure authentication with Clerk
+## 🚀 Features
 
-## Tech Stack
+### Public Pages
+- **Landing Page**: Hero section with holographic mesh, feature showcase, benefits, and CTA
+- **Pricing**: Three-tier pricing cards with feature comparison
+- **Contact**: Contact form with interactive glassmorphism cards
 
-### Frontend
-- **Next.js 14** (App Router)
-- **TypeScript**
-- **Tailwind CSS**
-- **Framer Motion** (animations)
-- **Lucide React** (icons)
+### Onboarding Flow
+- **Welcome**: AI Orb introduction with particle effects
+- **Use Case**: Interactive card selection with flip animations
+- **Personalize**: User profile customization
 
-### Backend
-- **Next.js API Routes**
-- **Clerk** (authentication)
-- **Supabase** (PostgreSQL database)
-- **Anthropic Claude AI** (primary AI provider)
-- **OpenAI GPT-4** (alternative AI provider)
+### App Pages
+- **Dashboard**: Stats grid, quick actions, recent documents, usage charts
+- **AI Chat**: Real-time chat interface with AI responses and stardust particles
+- **Sidebar Navigation**: Collapsible sidebar with smooth transitions
+- **Error Pages**: Custom 404 and 500 pages with Dark Neon theme
 
-### Key Libraries
-- `react-hot-toast` - Notifications
-- `date-fns` - Date handling
-- `jspdf` - PDF export
-- `html2canvas` - Canvas rendering
+## 🛠️ Tech Stack
 
-## Getting Started
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS with custom design tokens
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
+- **Font**: Manrope (Google Fonts)
 
-### Prerequisites
-- Node.js 18+ and npm
-- Clerk account (free tier available)
-- Supabase account (free tier available)
-- Anthropic API key (for Claude)
-- OpenAI API key (for GPT-4, optional)
-
-### Installation
+## 📦 Installation
 
 1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd Testing
-   ```
+```bash
+git clone <repository-url>
+cd Testing
+```
 
 2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+```
 
-3. **Set up environment variables**
-   ```bash
-   cp .env.example .env
-   ```
+3. **Run development server**
+```bash
+npm run dev
+```
 
-   Fill in your environment variables:
-   - Get Clerk keys from https://dashboard.clerk.com
-   - Get Supabase credentials from https://supabase.com/dashboard
-   - Get Anthropic API key from https://console.anthropic.com
-   - Get OpenAI API key from https://platform.openai.com (optional)
+4. **Open in browser**
+```
+http://localhost:3000
+```
 
-4. **Set up Supabase database**
-
-   Run the following SQL in your Supabase SQL Editor:
-
-   ```sql
-   -- Enable UUID extension
-   CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-
-   -- Presentations table
-   CREATE TABLE presentations (
-     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-     user_id TEXT NOT NULL,
-     title TEXT NOT NULL,
-     description TEXT,
-     cards JSONB NOT NULL,
-     template TEXT,
-     is_public BOOLEAN DEFAULT false,
-     share_id TEXT UNIQUE,
-     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-     updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-   );
-
-   -- User credits table
-   CREATE TABLE user_credits (
-     user_id TEXT PRIMARY KEY,
-     credits INTEGER DEFAULT 3,
-     total_generated INTEGER DEFAULT 0,
-     last_reset TIMESTAMP WITH TIME ZONE,
-     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-     updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-   );
-
-   -- Indexes
-   CREATE INDEX idx_presentations_user_id ON presentations(user_id);
-   CREATE INDEX idx_presentations_share_id ON presentations(share_id);
-   CREATE INDEX idx_presentations_created_at ON presentations(created_at DESC);
-
-   -- Enable Row Level Security
-   ALTER TABLE presentations ENABLE ROW LEVEL SECURITY;
-   ALTER TABLE user_credits ENABLE ROW LEVEL SECURITY;
-
-   -- RLS Policies for presentations
-   CREATE POLICY "Users can view their own presentations"
-     ON presentations FOR SELECT
-     USING (user_id = current_setting('request.jwt.claims')::json->>'sub' OR is_public = true);
-
-   CREATE POLICY "Users can insert their own presentations"
-     ON presentations FOR INSERT
-     WITH CHECK (user_id = current_setting('request.jwt.claims')::json->>'sub');
-
-   CREATE POLICY "Users can update their own presentations"
-     ON presentations FOR UPDATE
-     USING (user_id = current_setting('request.jwt.claims')::json->>'sub');
-
-   CREATE POLICY "Users can delete their own presentations"
-     ON presentations FOR DELETE
-     USING (user_id = current_setting('request.jwt.claims')::json->>'sub');
-
-   -- RLS Policies for user_credits
-   CREATE POLICY "Users can view their own credits"
-     ON user_credits FOR SELECT
-     USING (user_id = current_setting('request.jwt.claims')::json->>'sub');
-
-   CREATE POLICY "Users can update their own credits"
-     ON user_credits FOR UPDATE
-     USING (user_id = current_setting('request.jwt.claims')::json->>'sub');
-   ```
-
-5. **Run the development server**
-   ```bash
-   npm run dev
-   ```
-
-6. **Open your browser**
-   Navigate to http://localhost:3000
-
-## Project Structure
+## 📁 Project Structure
 
 ```
-/
-├── app/
-│   ├── api/
-│   │   ├── generate/          # AI generation endpoint
-│   │   ├── presentations/     # CRUD for presentations
-│   │   ├── credits/          # Credit management
-│   │   └── share/            # Public sharing
-│   ├── dashboard/            # User dashboard
-│   ├── presentation/[id]/    # Presentation viewer
-│   ├── share/[shareId]/      # Public share page
-│   ├── layout.tsx            # Root layout with Clerk
-│   ├── page.tsx              # Landing page
-│   └── globals.css           # Global styles
+Testing/
+├── app/                        # Next.js app directory
+│   ├── app/                    # Authenticated app pages
+│   │   ├── dashboard/          # Main dashboard
+│   │   ├── chat/               # AI chat interface
+│   │   └── layout.tsx          # App layout with sidebar
+│   ├── onboarding/             # Onboarding flow
+│   │   ├── welcome/
+│   │   ├── use-case/
+│   │   └── personalize/
+│   ├── pricing/                # Pricing page
+│   ├── contact/                # Contact page
+│   ├── layout.tsx              # Root layout
+│   ├── page.tsx                # Landing page
+│   ├── not-found.tsx           # 404 page
+│   ├── error.tsx               # Error page
+│   └── globals.css             # Global styles
 ├── components/
-│   ├── cards/                # 13 card type components
-│   ├── presentation/         # Presentation viewer
-│   └── ui/                   # Reusable UI components
+│   ├── ui/                     # Core UI components
+│   │   ├── Button.tsx
+│   │   ├── Card.tsx
+│   │   └── Input.tsx
+│   ├── effects/                # Animation effects
+│   │   ├── Particles.tsx
+│   │   ├── AIOrb.tsx
+│   │   └── HolographicMesh.tsx
+│   └── layout/                 # Layout components
+│       ├── Sidebar.tsx
+│       └── TopBar.tsx
 ├── lib/
-│   ├── ai/
-│   │   ├── claude.ts         # Claude AI integration
-│   │   └── openai.ts         # OpenAI GPT-4 integration
-│   ├── db/
-│   │   └── supabase.ts       # Supabase client
-│   ├── templates.ts          # Template definitions
-│   └── utils.ts              # Utility functions
-├── types/
-│   └── index.ts              # TypeScript types
-└── middleware.ts             # Clerk authentication middleware
+│   └── utils.ts                # Utility functions
+├── design-tokens.json          # Design system tokens
+├── tailwind.config.ts          # Tailwind configuration
+└── package.json
 ```
 
-## Usage
+## 🎯 Design Tokens
 
-### Creating a Presentation
+The design system is built on a comprehensive token system:
 
-1. Sign up/Sign in with Clerk
-2. Click "Create New Presentation"
-3. Enter your topic
-4. Choose a template (Business Pitch, Startup Pitch, etc.)
-5. Select AI provider (Claude or GPT-4)
-6. Click "Generate" (uses 1 credit)
-7. Wait ~30 seconds for AI generation
-8. View and present your slides!
+### Colors
+- **Background**: void, deep, mid, soft
+- **Glass**: 4 opacity levels for glassmorphism
+- **Accent**: azure, purple, pink, gold, cyan
+- **Text**: primary, secondary, tertiary, disabled
+- **Semantic**: success, warning, error, info
 
-### Presentation Controls
+### Typography
+- **Display**: 64px (D1)
+- **Headings**: 48px (H1) to 22px (H4)
+- **Body**: 18px (lg), 16px (md), 14px (sm)
+- **Caption**: 12px
+- **Buttons**: 16px (lg), 14px (md)
 
-- **Arrow Keys** or **Space** - Navigate slides
-- **Escape** - Exit fullscreen
-- **Fullscreen Button** - Enter fullscreen mode
-- **Export PDF** - Download as PDF
+### Effects
+- **Glow**: Azure, purple, pink variants
+- **Gradients**: Plasma, rainbow, holographic
+- **Animations**: Pulse, float, shimmer, particles
 
-### Sharing
+## 🎨 Component Variants
 
-1. Click the Share button on any presentation
-2. Makes presentation public
-3. Copies share link to clipboard
-4. Share the link with anyone!
+### Button
+- **Variants**: Primary (rainbow gradient), Secondary (glass), Tertiary (transparent)
+- **Sizes**: Large, Medium
+- **States**: Default, Hover, Active, Disabled, Loading
 
-## API Routes
+### Card
+- **Variants**: Default, Feature (hover effects), Interactive (3D tilt), Onboarding (flip animation)
+- **Effects**: Glass morphism, glow outlines, particles
 
-### POST /api/generate
-Generate a new presentation using AI.
+### Input
+- **States**: Default, Active (azure glow), Error (red glow)
+- **Features**: Floating labels, error messages, smooth transitions
 
-**Request:**
-```json
-{
-  "topic": "Revolutionary AI Product",
-  "template": "startup-pitch",
-  "aiProvider": "claude",
-  "additionalContext": "Optional context"
-}
-```
+## 🌟 Key Features
 
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "presentationId": "uuid",
-    "cards": [...],
-    "creditsUsed": 1,
-    "remainingCredits": 2
+1. **Glassmorphism Effects**: Frosted glass cards with backdrop blur
+2. **Neon Glows**: Dynamic shadow effects on interactive elements
+3. **Particle System**: Ambient particles for depth and atmosphere
+4. **AI Orb**: Animated pulsing orb with internal filaments
+5. **Holographic Mesh**: Neural network visualization with flowing data
+6. **3D Card Effects**: Perspective transforms on hover
+7. **Magnetic Snap**: Spring animations for smooth interactions
+8. **Typewriter Effect**: Animated text reveals
+9. **Circuit Lines**: Animated SVG paths for data flow visualization
+10. **Smooth Transitions**: All interactions use cubic-bezier easing
+
+## 📱 Responsive Design
+
+- Mobile-first approach
+- Breakpoints: sm (640px), md (768px), lg (1024px)
+- Collapsible sidebar for mobile
+- Responsive grid layouts
+
+## 🎭 Animations
+
+Built with Framer Motion for smooth, performant animations:
+
+- **Page Transitions**: Fade and slide effects
+- **Card Flips**: 3D rotation on selection
+- **Hover Effects**: Scale, glow, and elevation
+- **Loading States**: Shimmer and pulse animations
+- **Particles**: Floating ambient particles
+- **AI Orb**: Multi-layer pulsing animation
+
+## 🔧 Customization
+
+### Modify Colors
+Edit `tailwind.config.ts` and `design-tokens.json`:
+
+```typescript
+colors: {
+  accent: {
+    azure: '#00d4ff',  // Change to your brand color
+    purple: '#b57aff',
+    // ...
   }
 }
 ```
 
-### GET /api/presentations
-Get all user presentations.
+### Add New Components
+Follow the established patterns in `components/ui/`:
 
-### GET /api/presentations/[id]
-Get a specific presentation.
+```tsx
+import { motion } from 'framer-motion';
+import { cn } from '@/lib/utils';
 
-### PATCH /api/presentations/[id]
-Update a presentation.
-
-### DELETE /api/presentations/[id]
-Delete a presentation.
-
-### GET /api/credits
-Get user's credit balance.
-
-### GET /api/share/[shareId]
-Get a public presentation (no auth required).
-
-## Development
-
-### Running Tests
-```bash
-npm test
+export const MyComponent = ({ className, ...props }) => {
+  return (
+    <motion.div
+      className={cn('glass-card', className)}
+      whileHover={{ scale: 1.02 }}
+      {...props}
+    />
+  );
+};
 ```
 
-### Building for Production
+## 🚀 Deployment
+
+### Vercel (Recommended)
+```bash
+npm run build
+vercel deploy
+```
+
+### Other Platforms
 ```bash
 npm run build
 npm start
 ```
 
-### Linting
-```bash
-npm run lint
-```
+## 📄 License
 
-## Deployment
+MIT License - feel free to use this design system in your projects!
 
-### Vercel (Recommended)
+## 🙏 Acknowledgments
 
-1. Push to GitHub
-2. Import project in Vercel
-3. Add environment variables
-4. Deploy!
-
-### Other Platforms
-
-This is a standard Next.js 14 app and can be deployed to:
-- Netlify
-- Railway
-- Render
-- AWS Amplify
-- Any Node.js hosting
-
-## Environment Variables
-
-See `.env.example` for all required environment variables.
-
-**Required:**
-- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`
-- `CLERK_SECRET_KEY`
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `ANTHROPIC_API_KEY` (for Claude)
-
-**Optional:**
-- `OPENAI_API_KEY` (for GPT-4 alternative)
-
-## Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## License
-
-MIT License - feel free to use this project for personal or commercial purposes.
-
-## Support
-
-For issues, questions, or feature requests, please open an issue on GitHub.
-
-## Credits
-
-- **AI Providers**: Anthropic Claude & OpenAI GPT-4
-- **Authentication**: Clerk
-- **Database**: Supabase
-- **Framework**: Next.js by Vercel
-- **Icons**: Lucide React
-- **Animations**: Framer Motion
+- Design inspired by modern AI interfaces and cyberpunk aesthetics
+- Built with Next.js, Tailwind CSS, and Framer Motion
+- Manrope font by Mikhail Sharanda
 
 ---
 
-Built with ❤️ using Next.js, TypeScript, and AI
+**Built with ❤️ using the Dark Neon design system**

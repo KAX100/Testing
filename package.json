@@ -1,6 +1,6 @@
 {
-  "name": "ai-presentation-saas",
-  "version": "0.1.0",
+  "name": "dark-neon-ai-saas",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -19,9 +19,6 @@
     "framer-motion": "^11.0.5",
     "lucide-react": "^0.344.0",
     "react-hot-toast": "^2.4.1",
-    "date-fns": "^3.3.1",
-    "jspdf": "^2.5.1",
-    "html2canvas": "^1.4.1",
     "clsx": "^2.1.0",
     "tailwind-merge": "^2.2.1"
   },

@@ -1,214 +1,290 @@
-import Link from "next/link";
-import { SignedIn, SignedOut, SignInButton } from "@clerk/nextjs";
-import { ArrowRight, Sparkles, Zap, Lock, Share2, Download, BarChart } from "lucide-react";
+'use client';
 
-export default function Home() {
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { HolographicMesh } from '@/components/effects/HolographicMesh';
+import { Particles } from '@/components/effects/Particles';
+import {
+  Sparkles,
+  Zap,
+  Brain,
+  Rocket,
+  Shield,
+  MessageSquare,
+  FileText,
+  Image as ImageIcon,
+  BarChart3,
+  Users,
+  Check,
+  ArrowRight,
+} from 'lucide-react';
+
+export default function LandingPage() {
+  const features = [
+    {
+      icon: MessageSquare,
+      title: 'AI Chat',
+      description: 'Converse with advanced AI models in real-time with context-aware responses.',
+    },
+    {
+      icon: FileText,
+      title: 'Document AI',
+      description: 'Generate, analyze, and transform documents with AI-powered insights.',
+    },
+    {
+      icon: ImageIcon,
+      title: 'Image Tools',
+      description: 'Create stunning visuals with AI-powered image generation and editing.',
+    },
+    {
+      icon: BarChart3,
+      title: 'Analytics',
+      description: 'Track usage, monitor performance, and gain insights from your AI operations.',
+    },
+    {
+      icon: Zap,
+      title: 'Automation',
+      description: 'Build powerful workflows and automate repetitive tasks with AI.',
+    },
+    {
+      icon: Users,
+      title: 'Team Collaboration',
+      description: 'Work together seamlessly with shared projects and team workspaces.',
+    },
+  ];
+
+  const benefits = [
+    'Lightning-fast AI responses',
+    'Enterprise-grade security',
+    'Unlimited project storage',
+    '24/7 customer support',
+    'API access included',
+    'Custom model training',
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
-      {/* Navigation */}
-      <nav className="border-b bg-white/50 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-2">
-              <Sparkles className="w-6 h-6 text-indigo-600" />
-              <span className="text-xl font-bold text-gray-900">PresentAI</span>
-            </div>
-            <div className="flex items-center space-x-4">
-              <SignedOut>
-                <SignInButton mode="modal">
-                  <button className="text-gray-700 hover:text-gray-900 px-4 py-2 rounded-lg hover:bg-gray-100 transition">
-                    Sign In
-                  </button>
-                </SignInButton>
-                <SignInButton mode="modal">
-                  <button className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
-                    Get Started
-                  </button>
-                </SignInButton>
-              </SignedOut>
-              <SignedIn>
-                <Link
-                  href="/dashboard"
-                  className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition"
-                >
-                  Dashboard
-                </Link>
-              </SignedIn>
-            </div>
-          </div>
-        </div>
-      </nav>
-
+    <div className="min-h-screen bg-bg-void text-text-primary overflow-hidden">
       {/* Hero Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
-        <div className="text-center">
-          <div className="inline-flex items-center space-x-2 bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full text-sm font-medium mb-6">
-            <Sparkles className="w-4 h-4" />
-            <span>Powered by Claude AI & GPT-4</span>
-          </div>
+      <section className="relative min-h-screen flex items-center justify-center px-6 py-20">
+        <HolographicMesh />
+        <Particles count={40} className="opacity-50" />
 
-          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-            Create Stunning Presentations
-            <br />
-            <span className="text-indigo-600">In Seconds</span>
-          </h1>
+        <div className="relative z-10 max-w-6xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8">
+              <Sparkles className="w-4 h-4 text-accent-azure" />
+              <span className="text-body-sm text-text-secondary">
+                Powered by Next-Gen AI Technology
+              </span>
+            </div>
 
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Describe your topic, and our AI generates professional card-based presentations instantly.
-            No design skills needed.
-          </p>
+            <h1 className="text-d1 font-bold mb-6 text-gradient-rainbow">
+              The Future of AI
+              <br />
+              <span className="text-text-primary">Starts Here</span>
+            </h1>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <SignedOut>
-              <SignInButton mode="modal">
-                <button className="bg-indigo-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-indigo-700 transition flex items-center space-x-2">
-                  <span>Start Creating Free</span>
-                  <ArrowRight className="w-5 h-5" />
-                </button>
-              </SignInButton>
-            </SignedOut>
-            <SignedIn>
-              <Link
-                href="/dashboard"
-                className="bg-indigo-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-indigo-700 transition flex items-center space-x-2"
-              >
-                <span>Go to Dashboard</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            </SignedIn>
-            <a
-              href="#features"
-              className="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-lg text-lg font-semibold hover:border-gray-400 transition"
+            <p className="text-body-lg text-text-secondary max-w-2xl mx-auto mb-12">
+              Experience the most advanced AI platform designed for creators, developers, and innovators.
+              Harness the power of cutting-edge AI with our beautiful, intuitive Dark Neon interface.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+              <Button variant="primary" size="lg">
+                Start Free Trial
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+              <Button variant="secondary" size="lg">
+                View Demo
+              </Button>
+            </div>
+
+            {/* 3D AI Cube Placeholder */}
+            <motion.div
+              className="mx-auto w-64 h-64 glass-card rounded-2xl flex items-center justify-center float"
+              animate={{
+                rotateY: [0, 360],
+              }}
+              transition={{
+                duration: 20,
+                repeat: Infinity,
+                ease: 'linear',
+              }}
             >
-              Learn More
-            </a>
-          </div>
-
-          <div className="mt-12 text-sm text-gray-500">
-            3 free presentations • No credit card required
-          </div>
+              <Brain className="w-32 h-32 text-accent-azure" strokeWidth={1} />
+            </motion.div>
+          </motion.div>
         </div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          className="absolute bottom-10 left-1/2 transform -translate-x-1/2"
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          <div className="w-6 h-10 rounded-full border-2 border-accent-azure/30 flex items-start justify-center p-2">
+            <motion.div
+              className="w-1.5 h-1.5 bg-accent-azure rounded-full"
+              animate={{ y: [0, 16, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            />
+          </div>
+        </motion.div>
       </section>
 
       {/* Features Section */}
-      <section id="features" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Everything You Need</h2>
-          <p className="text-xl text-gray-600">Powerful features to create and share presentations</p>
-        </div>
+      <section className="relative py-32 px-6">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-20"
+          >
+            <h2 className="text-h1 font-bold mb-6">
+              Powerful Features for
+              <span className="text-gradient ml-3">Every Need</span>
+            </h2>
+            <p className="text-body-lg text-text-secondary max-w-2xl mx-auto">
+              Everything you need to harness the power of AI in one beautiful platform.
+            </p>
+          </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
-            <div
-              key={index}
-              className="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition border border-gray-100"
-            >
-              <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
-                {feature.icon}
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">{feature.title}</h3>
-              <p className="text-gray-600">{feature.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Templates Section */}
-      <section className="bg-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">6 Professional Templates</h2>
-            <p className="text-xl text-gray-600">Choose the perfect template for your needs</p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {templates.map((template, index) => (
-              <div
-                key={index}
-                className="border-2 border-gray-200 rounded-xl p-6 hover:border-indigo-400 transition cursor-pointer"
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {features.map((feature, index) => (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
               >
-                <div className="text-3xl mb-3">{template.emoji}</div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">{template.name}</h3>
-                <p className="text-gray-600 text-sm">{template.description}</p>
-              </div>
+                <Card variant="feature" className="h-full">
+                  <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-accent-azure/20 to-accent-purple/20 flex items-center justify-center mb-6">
+                    <feature.icon className="w-7 h-7 text-accent-azure" />
+                  </div>
+                  <h3 className="text-h4 font-semibold mb-3">{feature.title}</h3>
+                  <p className="text-body-md text-text-secondary">{feature.description}</p>
+                </Card>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-12 text-center text-white">
-          <h2 className="text-4xl font-bold mb-4">Ready to Create Amazing Presentations?</h2>
-          <p className="text-xl mb-8 opacity-90">Start free with 3 presentations. No credit card required.</p>
-          <SignedOut>
-            <SignInButton mode="modal">
-              <button className="bg-white text-indigo-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition">
-                Get Started Now
-              </button>
-            </SignInButton>
-          </SignedOut>
-          <SignedIn>
-            <Link
-              href="/dashboard"
-              className="inline-block bg-white text-indigo-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition"
+      {/* Benefits Section */}
+      <section className="relative py-32 px-6 bg-gradient-to-b from-transparent via-bg-mid/50 to-transparent">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
             >
-              Go to Dashboard
-            </Link>
-          </SignedIn>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-6">
+                <Shield className="w-4 h-4 text-accent-purple" />
+                <span className="text-body-sm text-text-secondary">
+                  Enterprise Ready
+                </span>
+              </div>
+
+              <h2 className="text-h1 font-bold mb-6">
+                Built for
+                <span className="text-gradient ml-3">Scale & Performance</span>
+              </h2>
+
+              <p className="text-body-lg text-text-secondary mb-8">
+                Our platform is designed to handle enterprise workloads while maintaining
+                the speed and reliability your team needs.
+              </p>
+
+              <div className="space-y-4">
+                {benefits.map((benefit, index) => (
+                  <motion.div
+                    key={benefit}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="flex items-center gap-3"
+                  >
+                    <div className="w-6 h-6 rounded-full bg-accent-azure/20 flex items-center justify-center flex-shrink-0">
+                      <Check className="w-4 h-4 text-accent-azure" />
+                    </div>
+                    <span className="text-body-md text-text-primary">{benefit}</span>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="relative"
+            >
+              <div className="relative glass-card rounded-2xl p-12 shadow-glow-purple">
+                <Particles count={20} />
+                <div className="relative z-10">
+                  <Rocket className="w-24 h-24 text-accent-purple mb-6 float" />
+                  <h3 className="text-h3 font-semibold mb-4">Ready to Launch?</h3>
+                  <p className="text-body-md text-text-secondary mb-6">
+                    Join thousands of teams already using our platform to transform their workflow.
+                  </p>
+                  <Button variant="primary" size="lg">
+                    Get Started Free
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="relative py-32 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="glass-card rounded-3xl p-12 md:p-16 shadow-glow-azure"
+          >
+            <h2 className="text-h1 font-bold mb-6">
+              Start Building the Future
+              <span className="text-gradient block mt-2">Today</span>
+            </h2>
+            <p className="text-body-lg text-text-secondary mb-10 max-w-2xl mx-auto">
+              No credit card required. Start with 3 free projects and experience
+              the power of next-generation AI.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button variant="primary" size="lg">
+                Start Free Trial
+                <Sparkles className="w-5 h-5 ml-2" />
+              </Button>
+              <Button variant="secondary" size="lg">
+                Contact Sales
+              </Button>
+            </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="text-center text-gray-600">
-            <p>&copy; 2025 PresentAI. Powered by Anthropic Claude & OpenAI GPT-4.</p>
-          </div>
+      <footer className="relative border-t border-border-glass-light py-12 px-6">
+        <div className="max-w-7xl mx-auto text-center">
+          <p className="text-body-sm text-text-tertiary">
+            © 2025 Dark Neon AI SaaS. Built with cutting-edge technology.
+          </p>
         </div>
       </footer>
     </div>
   );
 }
-
-const features = [
-  {
-    icon: <Zap className="w-6 h-6 text-indigo-600" />,
-    title: "AI-Powered Generation",
-    description: "Create complete presentations in 30 seconds using Claude or GPT-4",
-  },
-  {
-    icon: <BarChart className="w-6 h-6 text-indigo-600" />,
-    title: "13 Card Types",
-    description: "Hero, stats, quotes, timelines, comparisons, and more",
-  },
-  {
-    icon: <Share2 className="w-6 h-6 text-indigo-600" />,
-    title: "Public Sharing",
-    description: "Share your presentations with a public link",
-  },
-  {
-    icon: <Download className="w-6 h-6 text-indigo-600" />,
-    title: "PDF Export",
-    description: "Download your presentations as high-quality PDFs",
-  },
-  {
-    icon: <Lock className="w-6 h-6 text-indigo-600" />,
-    title: "Secure & Private",
-    description: "Your data is encrypted and protected",
-  },
-  {
-    icon: <Sparkles className="w-6 h-6 text-indigo-600" />,
-    title: "Beautiful Design",
-    description: "Professional templates with smooth animations",
-  },
-];
-
-const templates = [
-  { emoji: "💼", name: "Business Pitch", description: "For business proposals and investor decks" },
-  { emoji: "🚀", name: "Startup Pitch", description: "Perfect for startup pitches and demos" },
-  { emoji: "📱", name: "Product Launch", description: "Showcase new products and features" },
-  { emoji: "📚", name: "Educational", description: "Teaching and training presentations" },
-  { emoji: "💰", name: "Sales Deck", description: "Win clients with compelling sales decks" },
-  { emoji: "📊", name: "Report", description: "Data-driven reports and analytics" },
-];
